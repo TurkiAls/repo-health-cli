@@ -41,6 +41,7 @@ That makes the repo harder to evaluate and riskier to use.
 - Basic committed env file detection
 - Suspicious keyword scan for common provider and secret patterns
 - Text, JSON, and Markdown output
+- Shields endpoint JSON for the repository health score
 - SARIF output for security-oriented tooling
 - `repo-health.config.json` support
 - TypeScript implementation
@@ -74,6 +75,23 @@ During local development:
 ```bash
 npm run demo
 ```
+
+### Repository score badge
+
+```bash
+node dist/cli.js scan . --badge > repo-health.json
+```
+
+Publish the JSON at a public URL and use it with a [Shields endpoint badge](https://shields.io/badges/endpoint-badge).
+For example, a score of 72 produces this payload.
+
+```json
+{ "schemaVersion": 1, "label": "repo health", "message": "72/100", "color": "blue" }
+```
+
+The score reflects the scan at generation time. Regenerate it when the repository or its configuration changes.
+The badge makes no certification claim. The CLI only writes the badge data to stdout and leaves out paths and findings.
+Use `--badge` on its own or with `--config`. Combining it with another output format is an error.
 
 ## Example Output
 
@@ -151,7 +169,6 @@ node dist/cli.js scan . --config repo-health.config.json
 
 - npm package publication after maintainer npm token setup
 - GitHub API integration
-- repository score badge generator
 - monorepo support
 
 ## Contributing
